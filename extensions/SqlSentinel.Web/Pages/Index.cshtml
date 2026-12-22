@@ -1,0 +1,84 @@
+@page
+@model SqlSentinel.Web.Pages.IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compare releases | SQL Sentinel</title>
+    <link rel="stylesheet" href="/preview.css">
+    <script src="/preview.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <span class="brand">SQL Sentinel</span>
+            <span class="release">Web Preview 0.1.0-preview.1 · RC1 analyzer</span>
+        </div>
+    </header>
+    <main class="wrap">
+        <h1>Compare releases</h1>
+        <p class="intro">Check a qualified OrderFlow release for SQL contract changes and review the application evidence for each deployment order.</p>
+        <section class="panel workspace" aria-label="Set up analysis">
+            <div>
+                <form method="post" asp-page-handler="Analyze" id="analyze-form">
+                    <label for="profile">Reference profile</label>
+                    <select id="profile" name="profile">
+                        @foreach (var profile in Model.Profiles)
+                        {
+                            <option value="@profile.Id">@profile.Name</option>
+                        }
+                    </select>
+                    <button id="analyze" type="submit">Analyze</button>
+                </form>
+            </div>
+            <div>
+                @foreach (var profile in Model.Profiles)
+                {
+                    <div class="revision-set" data-profile="@profile.Id" hidden="@(profile != Model.Profiles[0])">
+                        <p class="profile-description">@profile.Description</p>
+                        <div class="revision-grid">
+                            @foreach (var item in new[] { (Label: "Baseline", Revision: profile.Baseline), (Label: "Proposed", Revision: profile.Proposed) })
+                            {
+                                <section class="revision">
+                                    <h2>@item.Label</h2>
+                                    <dl>
+                                        <dt>Commit</dt><dd><code>@item.Revision.Commit</code></dd>
+                                        <dt>Tree</dt><dd><code>@item.Revision.Tree</code></dd>
+                                    </dl>
+                                </section>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+        <section class="panel run" aria-labelledby="run-title">
+            <div>
+                <h2 id="run-title">Analysis status</h2>
+                <p id="status" role="status">Loading analysis status…</p>
+                <p id="elapsed" class="muted" hidden></p>
+            </div>
+            <div class="run-actions">
+                <progress id="progress" aria-label="Analysis in progress" hidden></progress>
+                <form method="post" asp-page-handler="Cancel" id="cancel-form" hidden>
+                    <input type="hidden" name="id" id="cancel-id">
+                    <button type="submit" class="secondary">Cancel analysis</button>
+                </form>
+            </div>
+        </section>
+        <section class="panel report" id="report" aria-labelledby="report-title" hidden>
+            <div class="report-header">
+                <h2 id="report-title">Compatibility report</h2>
+                <div class="downloads">
+                    <a id="html-download">Download HTML</a>
+                    <a id="json-download">Download JSON</a>
+                </div>
+            </div>
+            <iframe id="report-frame" title="Generated SQL Sentinel compatibility report" sandbox></iframe>
+        </section>
+        <noscript><p>Enable JavaScript to select revisions, monitor analysis, and open the report.</p></noscript>
+    </main>
+</body>
+</html>
