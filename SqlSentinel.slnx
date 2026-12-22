@@ -1,0 +1,5 @@
+<Solution>
+    <Project Path="src/SqlSentinel.Analysis/SqlSentinel.Analysis.csproj" />
+    <Project Path="src/SqlSentinel.Local/SqlSentinel.Local.csproj" />
+    <Project Path="tests/SqlSentinel.Verification/SqlSentinel.Verification.csproj" />
+</Solution>

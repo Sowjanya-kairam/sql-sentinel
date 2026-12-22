@@ -1,0 +1,219 @@
+$ uname -m
+x86_64
+exit 0
+$ lsb_release -ds
+Ubuntu 24.04.5 LTS
+exit 0
+$ dotnet --list-sdks
+10.0.116 [/usr/lib/dotnet/sdk]
+exit 0
+$ dotnet --list-runtimes
+Microsoft.AspNetCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.AspNetCore.App]
+Microsoft.NETCore.App 10.0.16 [/usr/lib/dotnet/shared/Microsoft.NETCore.App]
+exit 0
+$ dotnet msbuild -version
+MSBuild version 18.0.38+70751fcf8 for .NET
+18.0.38.57010
+exit 0
+$ ls /usr/lib/dotnet/host/fxr
+10.0.16
+exit 0
+
+Installed packs
+/usr/lib/dotnet/packs/Microsoft.AspNetCore.App.Ref/10.0.16
+/usr/lib/dotnet/packs/Microsoft.AspNetCore.App.Runtime.ubuntu.24.04-x64/10.0.16
+/usr/lib/dotnet/packs/Microsoft.NETCore.App.Host.ubuntu.24.04-x64/10.0.16
+/usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.16
+/usr/lib/dotnet/packs/Microsoft.NETCore.App.Runtime.NativeAOT.ubuntu.24.04-x64/10.0.16
+/usr/lib/dotnet/packs/Microsoft.NETCore.App.Runtime.ubuntu.24.04-x64/10.0.16
+/usr/lib/dotnet/packs/runtime.ubuntu.24.04-x64.Microsoft.DotNet.ILCompiler/10.0.16
+
+Ubuntu unattended-upgrades selected .NET packages on 2026-12-14 at 16:47:05 UTC.
+Filtered dpkg upgrade records
+2026-12-14 16:47:07 upgrade dotnet-host-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:07 upgrade dotnet-hostfxr-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:08 upgrade dotnet-runtime-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:08 upgrade aspnetcore-runtime-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:09 upgrade aspnetcore-targeting-pack-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:09 upgrade dotnet-apphost-pack-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:09 upgrade dotnet-targeting-pack-10.0:amd64 10.0.15-0ubuntu1~24.04.1 10.0.16-0ubuntu1~24.04.1
+2026-12-14 16:47:10 upgrade dotnet-templates-10.0:amd64 10.0.115-0ubuntu1~24.04.1 10.0.116-0ubuntu1~24.04.1
+2026-12-14 16:47:10 upgrade dotnet-sdk-10.0:amd64 10.0.115-0ubuntu1~24.04.1 10.0.116-0ubuntu1~24.04.1
+2026-12-14 16:47:14 upgrade dotnet-sdk-aot-10.0:amd64 10.0.115-0ubuntu1~24.04.1 10.0.116-0ubuntu1~24.04.1
+
+$ apt-cache policy aspnetcore-runtime-10.0 aspnetcore-targeting-pack-10.0 dotnet-apphost-pack-10.0 dotnet-host-10.0 dotnet-hostfxr-10.0 dotnet-runtime-10.0 dotnet-sdk-10.0 dotnet-sdk-aot-10.0 dotnet-targeting-pack-10.0 dotnet-templates-10.0
+aspnetcore-runtime-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+aspnetcore-targeting-pack-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-apphost-pack-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-host-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-hostfxr-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-runtime-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-sdk-10.0:
+  Installed: 10.0.116-0ubuntu1~24.04.1
+  Candidate: 10.0.116-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.116-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.115-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-sdk-aot-10.0:
+  Installed: 10.0.116-0ubuntu1~24.04.1
+  Candidate: 10.0.116-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.116-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.115-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-targeting-pack-10.0:
+  Installed: 10.0.16-0ubuntu1~24.04.1
+  Candidate: 10.0.16-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.16-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.15-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+dotnet-templates-10.0:
+  Installed: 10.0.116-0ubuntu1~24.04.1
+  Candidate: 10.0.116-0ubuntu1~24.04.1
+  Version table:
+ *** 10.0.116-0ubuntu1~24.04.1 500
+        500 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages
+        100 /var/lib/dpkg/status
+     10.0.115-0ubuntu1~24.04.1 500
+        500 http://ap-south-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+exit 0
+
+Signed Ubuntu index retrieval, 2026-12-14 UTC
+curl -fsS --max-time 45 --retry 2 https://security.ubuntu.com/ubuntu/dists/noble-security/InRelease -o InRelease
+exit 0
+gpgv --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg InRelease
+gpgv: Signature made Mon Dec 14 16:02:46 2026 UTC
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+exit 0
+curl -fsS --max-time 45 --retry 2 https://security.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.xz -o Packages.xz
+exit 0
+SHA-256 matched signed InRelease. The package hashes below identify the archive entries. Installed versions were compared via dpkg-query.
+{
+  "date": "Date: Mon, 14 Dec 2026 16:02:03 UTC",
+  "url": "https://security.ubuntu.com/ubuntu/dists/noble-security/",
+  "indexSha256": "88b5ba06a81adb47b08c771b6bc2fb17f0328f0cff97c38aadc13efb6d1f8efa",
+  "packages": {
+    "aspnetcore-runtime-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "fcea101294fdc93a73e81aa90444773965faea88d92a4ae663df57975b775a08"
+    },
+    "aspnetcore-targeting-pack-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "50d7846f337b4378a09a990c3101f042ec339e97489527a2131bbab1ffeae258"
+    },
+    "dotnet-apphost-pack-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "82b643911cae6470e0a0c406021c5329ee4e872821b5baeb1542523fc6adc0c6"
+    },
+    "dotnet-host-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "50ad9bfcafe37eebd7057c60c27b95d3b6df08921d115c79c3adf6f4ecddf26e"
+    },
+    "dotnet-hostfxr-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "2d70758a236bb791caf404dcf5f070b0fc3cabbf71b616088de2e490cb34b8da"
+    },
+    "dotnet-runtime-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "087091db8beae01fed56647d076a6891332a78e47907982a8e264fea498d305c"
+    },
+    "dotnet-sdk-10.0": {
+      "installed": "10.0.116-0ubuntu1~24.04.1",
+      "security": "10.0.116-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "bb9737f34095dc6849ea878aa2bebb026a430477022dd4173dca1c4c45b92674"
+    },
+    "dotnet-sdk-aot-10.0": {
+      "installed": "10.0.116-0ubuntu1~24.04.1",
+      "security": "10.0.116-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "78151d0a507b8d592b00d15af2f9ecf08b0752302d0339d90b9d1993fbb5049f"
+    },
+    "dotnet-targeting-pack-10.0": {
+      "installed": "10.0.16-0ubuntu1~24.04.1",
+      "security": "10.0.16-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "489545e8823401e44ad11417bd9de10a5a90eedeb1fe19ae51c2f203cf901739"
+    },
+    "dotnet-templates-10.0": {
+      "installed": "10.0.116-0ubuntu1~24.04.1",
+      "security": "10.0.116-0ubuntu1~24.04.1",
+      "source": "dotnet10 (10.0.116-10.0.16-0ubuntu1~24.04.1)",
+      "sha256": "ff7d13c34f5e2b1b2df8621fd61fa7ff2c3a7b7804dd3b2d4f3625e015479712"
+    }
+  }
+}
+
+System file integrity via dpkg
+$ dpkg --verify aspnetcore-runtime-10.0 aspnetcore-targeting-pack-10.0 dotnet-apphost-pack-10.0 dotnet-host-10.0 dotnet-hostfxr-10.0 dotnet-runtime-10.0 dotnet-sdk-10.0 dotnet-sdk-aot-10.0 dotnet-targeting-pack-10.0 dotnet-templates-10.0
+
+exit 0

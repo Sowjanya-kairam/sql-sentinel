@@ -1,0 +1,19 @@
+{
+  "qualification": "T05.1",
+  "evidenceSha256": "bf823b3fac14fc4a9c0f2c02e5147eee29e369fe805808e8ff43a5143088bd13",
+  "bindingSha256": "adef5af13a28dd505749e326ef8ee96d49c77e2f276572fb0291dc552a3f5cd0",
+  "requestedSdk": "10.0.115",
+  "effectiveSdk": "10.0.116",
+  "runtime": "10.0.16",
+  "msBuild": "18.0.38.57010",
+  "originalSha256": "d09952716d6965f5a836c4db74cd837aa8d5b0fa9a4d6a88b8eaa263c225e1a2",
+  "effectiveSha256": "293d40f1e535cedfef9438c9149b4fd9b91979f822a465b8030365894742ac5c",
+  "tools": {
+    "dotnet": "8c2f09dc71fd260e84a8b9544d197c24fb587d3be7813c6e28bb9531b10939b1",
+    "shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so": "d57630de31d8481fecdca478f69bb34004508e9b5347b428f5f7e2fce71c73a8",
+    "sdk/10.0.116/MSBuild.dll": "ef4a971af6b3b82d3a043ccdebc9c94745f48b006b23c39150e08a10b5e70490",
+    "sdk/10.0.116/Microsoft.Build.dll": "e147a0944699a1ec923e6edbad8e5fe890fcd4f7677738eb6e4afefa65c14e38",
+    "sdk/10.0.116/Microsoft.Build.Framework.dll": "b1a4a70d024c250426e30316a8e6b9bbeba118cf2313a66651aaeb339a8b8381",
+    "sdk/10.0.116/Roslyn/bincore/csc.dll": "c381cd86821fa3bc3fb2aad248e9b902ab4568009e449ff8595e00bc2e412d95"
+  }
+}

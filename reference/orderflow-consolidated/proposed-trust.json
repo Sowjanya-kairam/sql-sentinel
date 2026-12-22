@@ -1,0 +1,206 @@
+{
+  "profile": "orderflow-consolidated-linux-v1",
+  "status": "Proposed; separate creator qualification required",
+  "repositoryKey": "orderflow-consolidated",
+  "objectFormat": "sha1",
+  "selection": {
+    "solution": "OrderFlow.sln",
+    "project": "src/OrderFlow.App/OrderFlow.App.csproj",
+    "referencedProject": "src/OrderFlow.Data/OrderFlow.Data.csproj",
+    "framework": "net10.0",
+    "procedures": "sql/procedures/"
+  },
+  "exactToolchain": {
+    "sdk": "10.0.116",
+    "runtime": "10.0.16",
+    "msBuild": "18.0.38.57010",
+    "rollForward": "disable",
+    "tools": {
+      "dotnet": "8c2f09dc71fd260e84a8b9544d197c24fb587d3be7813c6e28bb9531b10939b1",
+      "shared/Microsoft.NETCore.App/10.0.16/libcoreclr.so": "d57630de31d8481fecdca478f69bb34004508e9b5347b428f5f7e2fce71c73a8",
+      "sdk/10.0.116/MSBuild.dll": "ef4a971af6b3b82d3a043ccdebc9c94745f48b006b23c39150e08a10b5e70490",
+      "sdk/10.0.116/Microsoft.Build.dll": "e147a0944699a1ec923e6edbad8e5fe890fcd4f7677738eb6e4afefa65c14e38",
+      "sdk/10.0.116/Microsoft.Build.Framework.dll": "b1a4a70d024c250426e30316a8e6b9bbeba118cf2313a66651aaeb339a8b8381",
+      "sdk/10.0.116/Roslyn/bincore/csc.dll": "c381cd86821fa3bc3fb2aad248e9b902ab4568009e449ff8595e00bc2e412d95"
+    }
+  },
+  "packageArchives": {
+    "inventory": "src/SqlSentinel.Local/OrderFlowProfile.json",
+    "property": "archives",
+    "sha256": "9f35b2128369d0239217945c637a68857b327b93aed90a28162a9ffb35466d3b"
+  },
+  "revisions": {
+    "old": {
+      "commit": "4c0856dc0f3f930997b7921ae29ee22199e799cd",
+      "tree": "bdbfc905ef65517d20e2749726947906af8fb8fe",
+      "parents": [],
+      "files": {
+        ".gitattributes": {
+          "mode": "100644",
+          "blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+          "length": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        ".gitignore": {
+          "mode": "100644",
+          "blob": "cc0974441738df23d289ce7e90ab5e30c596f08b",
+          "length": 16,
+          "sha256": "3b79a86fcf1f73975c49a47f63fea517646d566956a29709f8e17d6a5263d44b"
+        },
+        "OrderFlow.sln": {
+          "mode": "100644",
+          "blob": "9235914be7deaceee7c7d80d728ebe7cd3d688ca",
+          "length": 1460,
+          "sha256": "aa05d3a6cbe41c35cf8bb18d209eb1829e300dd847edb9ddc8332054c2621af5"
+        },
+        "global.json": {
+          "mode": "100644",
+          "blob": "dcb66261479158f3b01b021e8f8d618a187349f4",
+          "length": 87,
+          "sha256": "293d40f1e535cedfef9438c9149b4fd9b91979f822a465b8030365894742ac5c"
+        },
+        "sql/procedures/billing.ReadInvoice.sql": {
+          "mode": "100644",
+          "blob": "f4783cd57f810091da4be726c3d42f0ad63abc4d",
+          "length": 125,
+          "sha256": "41d7348d6f5d38c8fbb03be39ca2d7e1fcd47e7a7a06ae965250123f6cfbd10f"
+        },
+        "sql/procedures/sales.ReadOrder.sql": {
+          "mode": "100644",
+          "blob": "b6bf35356b39209ee2668f3a3b30fae4055979d8",
+          "length": 96,
+          "sha256": "1d24610e84f3d9436fff6ab3a39fe2b09bd39ec7f3e912951aca1ad77aafc5c9"
+        },
+        "sql/procedures/sales.ReadOrderStatus.sql": {
+          "mode": "100644",
+          "blob": "df2b4de408fb697a46e5beef92965f58f3730c18",
+          "length": 129,
+          "sha256": "b979cf366df6ff403ca2cf871c226d5510c2dd8bff2f5f4693bb614687489d0f"
+        },
+        "src/OrderFlow.App/OrderFlow.App.csproj": {
+          "mode": "100644",
+          "blob": "97518aeea3b7e9f770b3cbd674b29ea442f10ed4",
+          "length": 394,
+          "sha256": "f16ffda3c0c8e119f83ae90840705d234d317c9cd83f30365845522d5ffb02c7"
+        },
+        "src/OrderFlow.App/Program.cs": {
+          "mode": "100644",
+          "blob": "896481c05fa67407f72518363c24a74b984738fb",
+          "length": 566,
+          "sha256": "9a93de53e423463f60c69346db239190420d93b3875ce7cf1bb367176641bd42"
+        },
+        "src/OrderFlow.App/packages.lock.json": {
+          "mode": "100644",
+          "blob": "f6cabf8019725ff9ede74310a1c5b4ef593aab53",
+          "length": 8187,
+          "sha256": "e8f89690f9afeccc7d56d4f7d0310c6e67d18320ddaf72a7edf7270f9e261016"
+        },
+        "src/OrderFlow.Data/InvoiceStore.cs": {
+          "mode": "100644",
+          "blob": "af86d2bb1e11ed66ff9aedd354921447cb4443a3",
+          "length": 1346,
+          "sha256": "29d3230681f263342fdc7a2f3db6c4b1934483d5d76dcb88370205c760a615e9"
+        },
+        "src/OrderFlow.Data/OrderFlow.Data.csproj": {
+          "mode": "100644",
+          "blob": "985ddc87433ffad957fc2ed4d5555155542c7d21",
+          "length": 360,
+          "sha256": "10cf9d52351e786e3574725c261410e510735f4a164480afe7c8051e30c374ce"
+        },
+        "src/OrderFlow.Data/packages.lock.json": {
+          "mode": "100644",
+          "blob": "1e7de659e0fd3c3818696f66a8646f181886cf77",
+          "length": 8069,
+          "sha256": "ee276cbb589fee5a637e78c08f8055f7f6ed50ac342556c2ecede8c0a2697ba6"
+        }
+      }
+    },
+    "new": {
+      "commit": "d36608e169ba16a7e5af010d708dd1ebb72560fd",
+      "tree": "1988703e3375caec54eff65123be9fc3557c656b",
+      "parents": [
+        "4c0856dc0f3f930997b7921ae29ee22199e799cd"
+      ],
+      "files": {
+        ".gitattributes": {
+          "mode": "100644",
+          "blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+          "length": 8,
+          "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+        },
+        ".gitignore": {
+          "mode": "100644",
+          "blob": "cc0974441738df23d289ce7e90ab5e30c596f08b",
+          "length": 16,
+          "sha256": "3b79a86fcf1f73975c49a47f63fea517646d566956a29709f8e17d6a5263d44b"
+        },
+        "OrderFlow.sln": {
+          "mode": "100644",
+          "blob": "9235914be7deaceee7c7d80d728ebe7cd3d688ca",
+          "length": 1460,
+          "sha256": "aa05d3a6cbe41c35cf8bb18d209eb1829e300dd847edb9ddc8332054c2621af5"
+        },
+        "global.json": {
+          "mode": "100644",
+          "blob": "dcb66261479158f3b01b021e8f8d618a187349f4",
+          "length": 87,
+          "sha256": "293d40f1e535cedfef9438c9149b4fd9b91979f822a465b8030365894742ac5c"
+        },
+        "sql/procedures/billing.ReadInvoice.sql": {
+          "mode": "100644",
+          "blob": "4b598952b104eaff3fa4cc87ed232c855c7146e1",
+          "length": 106,
+          "sha256": "b619867e5556249e2dd34107b4b5a7227773f744b8348b84f9e4ef78bc64dc72"
+        },
+        "sql/procedures/sales.ReadOrder.sql": {
+          "mode": "100644",
+          "blob": "352dcbaf001e4781a14a2e22040f8d9116959880",
+          "length": 117,
+          "sha256": "805e6b9020bb630db361aec7e4430f72fb2e08da0226f905b61bb47e698f613a"
+        },
+        "sql/procedures/sales.ReadOrderStatus.sql": {
+          "mode": "100644",
+          "blob": "23edc9738a85b82ecd8d11b12d7b7a279f149332",
+          "length": 102,
+          "sha256": "91e7e8ed6069a58ca8a3309f638acbddea3e7a121c7747f91d27b324827dfba3"
+        },
+        "src/OrderFlow.App/OrderFlow.App.csproj": {
+          "mode": "100644",
+          "blob": "97518aeea3b7e9f770b3cbd674b29ea442f10ed4",
+          "length": 394,
+          "sha256": "f16ffda3c0c8e119f83ae90840705d234d317c9cd83f30365845522d5ffb02c7"
+        },
+        "src/OrderFlow.App/Program.cs": {
+          "mode": "100644",
+          "blob": "896481c05fa67407f72518363c24a74b984738fb",
+          "length": 566,
+          "sha256": "9a93de53e423463f60c69346db239190420d93b3875ce7cf1bb367176641bd42"
+        },
+        "src/OrderFlow.App/packages.lock.json": {
+          "mode": "100644",
+          "blob": "f6cabf8019725ff9ede74310a1c5b4ef593aab53",
+          "length": 8187,
+          "sha256": "e8f89690f9afeccc7d56d4f7d0310c6e67d18320ddaf72a7edf7270f9e261016"
+        },
+        "src/OrderFlow.Data/InvoiceStore.cs": {
+          "mode": "100644",
+          "blob": "3f6566284a56299235f5c8da75fbbfccf5db439d",
+          "length": 1333,
+          "sha256": "0d42f61e3f76186c1dc520a9f4cb9d7502a48f921ed55add051342e638420bbb"
+        },
+        "src/OrderFlow.Data/OrderFlow.Data.csproj": {
+          "mode": "100644",
+          "blob": "985ddc87433ffad957fc2ed4d5555155542c7d21",
+          "length": 360,
+          "sha256": "10cf9d52351e786e3574725c261410e510735f4a164480afe7c8051e30c374ce"
+        },
+        "src/OrderFlow.Data/packages.lock.json": {
+          "mode": "100644",
+          "blob": "1e7de659e0fd3c3818696f66a8646f181886cf77",
+          "length": 8069,
+          "sha256": "ee276cbb589fee5a637e78c08f8055f7f6ed50ac342556c2ecede8c0a2697ba6"
+        }
+      }
+    }
+  }
+}

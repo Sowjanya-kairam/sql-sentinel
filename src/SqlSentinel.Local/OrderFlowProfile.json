@@ -1,0 +1,66 @@
+{
+  "revisions": {
+    "old": {
+      "commit": "e86de3332afcbaed5f08dfb827ce03844277d177",
+      "tree": "2973e2bed65e746b6d275ad5c4347f3d72dd4fd1",
+      "files": {
+        "OrderFlow.sln": "aa05d3a6cbe41c35cf8bb18d209eb1829e300dd847edb9ddc8332054c2621af5",
+        "global.json": "d09952716d6965f5a836c4db74cd837aa8d5b0fa9a4d6a88b8eaa263c225e1a2",
+        "src/OrderFlow.App/OrderFlow.App.csproj": "f16ffda3c0c8e119f83ae90840705d234d317c9cd83f30365845522d5ffb02c7",
+        "src/OrderFlow.App/Program.cs": "94572807f6a1943906012cc616461db55908e20ac9802bb0a965a2a7b8764230",
+        "src/OrderFlow.App/packages.lock.json": "e8f89690f9afeccc7d56d4f7d0310c6e67d18320ddaf72a7edf7270f9e261016",
+        "src/OrderFlow.Data/InvoiceStore.cs": "f707983ed885cfcdbc510b870d3d079b1c924279bda83152615d8f32ef1ee437",
+        "src/OrderFlow.Data/OrderFlow.Data.csproj": "10cf9d52351e786e3574725c261410e510735f4a164480afe7c8051e30c374ce",
+        "src/OrderFlow.Data/packages.lock.json": "ee276cbb589fee5a637e78c08f8055f7f6ed50ac342556c2ecede8c0a2697ba6"
+      }
+    },
+    "new": {
+      "commit": "9da8a18bede7a9c6eb63b680790ce049fab1ac63",
+      "tree": "9243088b54d2ff026a85dc20853d1d04f90feded",
+      "files": {
+        "OrderFlow.sln": "aa05d3a6cbe41c35cf8bb18d209eb1829e300dd847edb9ddc8332054c2621af5",
+        "global.json": "d09952716d6965f5a836c4db74cd837aa8d5b0fa9a4d6a88b8eaa263c225e1a2",
+        "src/OrderFlow.App/OrderFlow.App.csproj": "f16ffda3c0c8e119f83ae90840705d234d317c9cd83f30365845522d5ffb02c7",
+        "src/OrderFlow.App/Program.cs": "94572807f6a1943906012cc616461db55908e20ac9802bb0a965a2a7b8764230",
+        "src/OrderFlow.App/packages.lock.json": "e8f89690f9afeccc7d56d4f7d0310c6e67d18320ddaf72a7edf7270f9e261016",
+        "src/OrderFlow.Data/InvoiceStore.cs": "988d13ebc5b3eff080eb5cccb3b3547a6fdba0754b80c83b765029299d8c04ec",
+        "src/OrderFlow.Data/OrderFlow.Data.csproj": "10cf9d52351e786e3574725c261410e510735f4a164480afe7c8051e30c374ce",
+        "src/OrderFlow.Data/packages.lock.json": "ee276cbb589fee5a637e78c08f8055f7f6ed50ac342556c2ecede8c0a2697ba6"
+      }
+    }
+  },
+  "archives": {
+    "microsoft.data.sqlclient.7.1.2.nupkg": "X1QkXjqLawEHuGxo36QJgrLX9Q8P5dIfuBre1rsGrKxcbDdfcHRmhDXSp6tBpaa6mAW3JAvvPCzp5AQs4h3ztg==",
+    "microsoft.bcl.cryptography.9.0.21.nupkg": "pPW/IpRt8Js+azLH8KnGUYJla4Siel8lfeS6r6sm1hcZyJvUYjlhZhIXE6oM/J/D+l1jFTdn6Rq2jFcg2Oc1Eg==",
+    "microsoft.data.sqlclient.extensions.abstractions.7.1.2.nupkg": "nQDcPfc5xCW6J6SeSUpNHhkeoCvuFE5jaUi6/MyMBD1v4xWcps3Tn5VGmH+g5ROEfA9r3TL4Ho1YI25Caaox3A==",
+    "microsoft.data.sqlclient.internal.logging.7.1.2.nupkg": "xwWxzEjCGwr8e6vqw52b7pZSU5J3DrGqVkj33hGDvPxgqF28sEM34CSIuSGnyL47p7Xy3DZgObe4fEHdODEeow==",
+    "microsoft.data.sqlclient.sni.runtime.7.1.2.nupkg": "mIM212AflyaxgK13N3P4rsMwTTIYYaqqesdupX+Yho+WBEBEsTubO2R7W9YqU79B4Ft3oEKlFGTw+9tULyUhZA==",
+    "microsoft.extensions.caching.abstractions.9.0.21.nupkg": "jvwfSZiodjsPTBGtX4mCTYFQYGF0vpCxhTi8fOZnstPdPlcDiwUlNVeauaillvlu2UZ4b5JvFpIHWJZRr2zUHQ==",
+    "microsoft.extensions.caching.memory.9.0.21.nupkg": "Q+WsZIxBFtPl7rYIK7jYWuQg2O39ng09aluc3ACGlSrih4+eOJ2vxrR+kWAd65qcXjt0CZFy0LTcz0ji9efIRA==",
+    "microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg": "R1JUmDhx81zXARj7/3QwSexiO9lNE2PBPXyK47sblSGIOl4Jd60iLY8wtmJ/NzhpXtPBiSOTMn2KFYuf7QaRIw==",
+    "microsoft.extensions.logging.abstractions.10.0.0.nupkg": "CElGLz6i7loG2KuKixPwXzz0Zt5m67xqCpysS+/JHOsYCuA8QgiasMp6Jsp/5bTtGo9z4jXhMI2Zl8lSnDad0Q==",
+    "microsoft.extensions.options.9.0.21.nupkg": "7VihARhkD7vij7B2OUvmuxzqtZ7JIzLsdFCI2OPrv+bXszv3zp7Z9zByaf4NOLriCj8D/44C0G0sOjjdb6hj6w==",
+    "microsoft.extensions.primitives.9.0.21.nupkg": "iA5BEMhO0n73qInZfVK1Rt2BIJvWLbhyur84J/BMsOXq5hfm8dH7BV5JPgIcQCA75sq8Bo8qSvVE+vUizwpB6g==",
+    "microsoft.identitymodel.abstractions.8.16.0.nupkg": "rFCr+qcflmVMzG1gQ/hr5rLHBLA6qwcwkaFSijoX/dDzzwnkhs79Rui1oLGVnuMY6PcLT73Z3ED7bUdfxWGpGw==",
+    "microsoft.identitymodel.jsonwebtokens.8.16.0.nupkg": "zhJ+ybYDThHO/sgqiLnkz8bFmPjjjUl4xk6lvGgjPzDa/JFfiMzOq+48scBe147Rj2DI/gwypfLTlUrq39WfGA==",
+    "microsoft.identitymodel.logging.8.16.0.nupkg": "7KGisaV2uhpjZTvMjYJhnSzCBGztglvjT0qzqkauPUEMELnlpRcSmUUpJOErSEe1ONmS4eULe1cdL5aT4lwX7g==",
+    "microsoft.identitymodel.protocols.8.16.0.nupkg": "Smx0rSTWdyF1cWX+ynhyNnld+EmmWY4yXJ9tKdH3PORzci/quDn+Tok0v/MxKA5xy53Tl6q4+QO5XV1B742slQ==",
+    "microsoft.identitymodel.protocols.openidconnect.8.16.0.nupkg": "2/ZCb0zFjlJnebuW0exY2fxwnuZlKxf+DncsVYsEetXYVp+9RkwkCqEUrTn/X4d6M0l0m7QxN+PNizAjaeRzYg==",
+    "microsoft.identitymodel.tokens.8.16.0.nupkg": "JcFwKqmFV9CRDpRNWSCnKubvT2GGwakzTVIASbBccsaRnvjosfhf8ErAJcn4ZJsVz9iCiRTsddgqtd3gYCQQxQ==",
+    "microsoft.sqlserver.server.1.0.0.nupkg": "G9kLCMlPrfO7YRLJX200puElH0cQgj+plcui7NZXFGoeWU3jOO224YrTUeMABS6CTsge0C9I0/8thYUWmppCYA==",
+    "system.configuration.configurationmanager.9.0.21.nupkg": "ITbFSs7h07DE247EGsjOP9PRyJvrPdi0y6svlM97j+vA+bihDtE34PUthhhXDAxQoYfNBtim/EkT5prggOPRCw==",
+    "system.diagnostics.eventlog.9.0.21.nupkg": "efdHoKTUJhd2kghehmQHrBd5brtj76x2/fPypMCDxweXekLnO4pEE46SPjK8NuRf4xiubUP+xPKPY/uhc0+O7g==",
+    "system.identitymodel.tokens.jwt.8.16.0.nupkg": "McNh47fk5tuTByr25dywvcqyypNN/NjJV9rMECr8woIf3LNpnAugkwmywEo7ESTgyvSsAxo0Ne5hG0E8yjzWyw==",
+    "system.security.cryptography.pkcs.9.0.21.nupkg": "OKoI4MD1xl5YsD/rHK67EzmA2bGON3lQjXJMNtWh/Z2rfWOyE+EWWddBboGgAej2fPpwNR7VIlCRVMApYfDT6g==",
+    "system.security.cryptography.protecteddata.9.0.21.nupkg": "vCZgA6UuDQfYRn3eCQQMfdUFW9YEpTpK7L4L/JCJjGt8IsCoYjyqPZw8K/RAu1mg2soGZmjPWLuO2Ba/iIFLHQ==",
+    "system.threading.ratelimiting.9.0.21.nupkg": "2UkKykODHMffj/HtDFTu2Fnhdsg4yarYW2Is2y9ptpvcUtSTrdX8aAoepf00oBwsVOTIJhuMLdWLi+c/ijlM6g=="
+  },
+  "tools": {
+    "dotnet": "5d3ecbc1d47edb85e7997decbeaadde909d00035e53a8c0e21cda0367ed01b41",
+    "shared/Microsoft.NETCore.App/10.0.15/libcoreclr.so": "07004fd2809503656e61acf8b34f39722b4c4586c87ca4b59c44a92eb10bad76",
+    "sdk/10.0.115/MSBuild.dll": "c512827f84165d85a03b445c706449940319b1649586199fc9be9e75e7dc8000",
+    "sdk/10.0.115/Microsoft.Build.dll": "8a3ff927b7c7236a24541748c1947ab9ad2e874949271a3a0214abd75205bd92",
+    "sdk/10.0.115/Microsoft.Build.Framework.dll": "ab5563fe8030e2eb91ae66572463d9ffcd7e4d600fbf394002cd0f41e1be64f9",
+    "sdk/10.0.115/Roslyn/bincore/csc.dll": "85214bf2ae814c1010ab4fb0a2814690956de972215f817c5812887ee62cef3c"
+  }
+}

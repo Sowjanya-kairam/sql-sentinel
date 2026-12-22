@@ -1,0 +1,10 @@
+<Project>
+  <Target Name="EmbedArchiveGeneratedSources" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <ArchiveIntermediatePath>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)', '$(MSBuildProjectDirectory)'))</ArchiveIntermediatePath>
+    </PropertyGroup>
+    <ItemGroup>
+      <EmbeddedFiles Include="@(Compile)" Condition="$([System.String]::Copy('%(Compile.FullPath)').StartsWith('$(ArchiveIntermediatePath)'))" />
+    </ItemGroup>
+  </Target>
+</Project>
