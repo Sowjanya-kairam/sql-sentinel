@@ -48,3 +48,9 @@ Actual configuration remains unknown or pending for other work, including U-003B
 | T26.1 source export | The initial archive inherited local Git line ending settings and 55 input digests differed. | Exported with `core.autocrlf=false` and rechecked the frozen input and runnable manifests. The release source identity is unchanged. |
 
 The [RC1 replay guide](RC1.md) includes the qualified toolchain, exact commands and expected core digests. The release bundle includes the demonstration's exact HTML and JSON. The candidate's checks apply to the two admitted profiles. Submission readiness, mandatory organizer deliverables and public disclosures are still subject to creator review. [Organizer's public program page](https://www.geeksforgeeks.org/build-with-codex)
+
+## Web Preview addendum
+
+WEB-001 added Compare Releases around frozen RC1. The creator accepted local browser replay of both profiles. Chromium verified original report bytes and exercised incomplete coverage, cancellation and failure. WEB-002 added Validate SP Change with fingerprinted baseline C# facts and bounded offline SQL parsing. The creator reported all 11 checks passed. The accepted verification replayed four rule samples, compared baseline and DB-first observations with RC1, and checked source evidence, validation refusal and cleanup.
+
+The exact model variant and reasoning effort for these tasks are unconfirmed. The creator's original item-level checks and screenshots were unavailable. The release preview images are separate Codex replays using synthetic inputs. See the [web release provenance](web-provenance.md) for the source revisions and artifact boundary. A6 independent validation and A7 competition clearance remain unresolved.

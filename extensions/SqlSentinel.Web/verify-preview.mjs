@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import http from "node:http";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
-const [browser, prepared, mode] = process.argv.slice(2);
+const [browser, prepared, mode, servicePid] = process.argv.slice(2);
 assert.ok(browser && prepared, "Usage: node verify-preview.mjs CHROMIUM_EXECUTABLE PREPARED_DIRECTORY");
 const origin = "http://127.0.0.1:5181";
 const scratch = await mkdtemp("/tmp/sql-sentinel-web-browser.");
@@ -43,7 +43,7 @@ function cdp(method, params = {}, sessionId) {
         pending.set(request, packet => {
             clearTimeout(timer);
             if (packet.error) {
-                reject(new Error(packet.error.message));
+                reject(new Error(`${method}: ${packet.error.message} ${packet.error.data ?? ''}`));
             } else {
                 resolve(packet.result);
             }
@@ -111,16 +111,18 @@ async function verifyEvidenceLinks(tab) {
     console.log("PASS sandboxed Chromium report rendered and followed C# and SQL evidence anchors");
 }
 
-async function openPreview() {
+async function openPreview(path = "") {
     const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await cdp("Target.attachToTarget", { targetId, flatten: true });
     const tab = (method, params) => cdp(method, params, sessionId);
-    await tab("Page.navigate", { url: origin });
+    await tab("Page.navigate", { url: origin + path });
     return tab;
 }
 
 try {
-    if (mode === "--report") {
+    if (mode === "--impact") {
+        await verifyImpact(await openPreview("/Impact"));
+    } else if (mode === "--report") {
         await verifyEvidenceLinks(await openPreview());
     } else if (mode === "--cancel") {
         await verifyCancellation(await openPreview());
@@ -191,8 +193,10 @@ async function verifyPreview() {
     assert.equal(await js("getComputedStyle(document.querySelector('.revision-grid')).gridTemplateColumns.split(' ').length"), 1);
     await tab("Emulation.clearDeviceMetricsOverride");
     assert.equal(await js("getComputedStyle(document.querySelector('.revision-grid')).gridTemplateColumns.split(' ').length"), 2);
-    await tab("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
-    await tab("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+    for (let index = 0; index < 3; index++) {
+        await tab("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+        await tab("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+    }
     assert.equal(await js("document.activeElement.id"), "profile");
     console.log("PASS Chromium mobile and desktop layout, keyboard focus");
 
@@ -299,4 +303,186 @@ async function verifyCancellation(tab) {
     assert.deepEqual(await Promise.all(scratchPrefixes.map(tempDirs)), before);
     await until(() => js("document.querySelector('#report').hidden && !document.querySelector('#analyze').disabled"), "retry available");
     console.log("PASS browser cancellation during binding, no exports, scratch cleanup and retry");
+}
+
+async function verifyImpact(tab) {
+    const samples = [
+        ["billing.ReadInvoice", "add-optional-input", "SP-004", "Compatible for this check", "@CustomerId"],
+        ["sales.ReadOrder", "add-required-input", "SP-001", "Confirmed", "@CustomerId"],
+        ["sales.ReadOrderStatus", "remove-input", "SP-002", "Confirmed", "@IncludeCancelled"],
+        ["billing.ReadInvoice", "remove-named-column", "SP-008", "Confirmed", "CustomerId"]
+    ];
+    const downloadPath = await mkdtemp(join(scratch, "impact-downloads."));
+    await cdp("Browser.setDownloadBehavior", { behavior: "allow", downloadPath });
+    async function js(expression, awaitPromise = false) {
+        const result = await tab("Runtime.evaluate", { expression, awaitPromise, returnByValue: true });
+        assert.equal(result.exceptionDetails, undefined);
+        return result.result.value;
+    }
+
+    async function select(id) {
+        return js(`(() => {
+            const element = document.querySelector("#procedure");
+            element.value = ${JSON.stringify(id)};
+            element.dispatchEvent(new Event("change"));
+            return document.querySelector("[data-original]:not([hidden])").dataset.original;
+        })()`);
+    }
+
+    async function upload(path) {
+        const { root } = await tab("DOM.getDocument");
+        const { nodeId } = await tab("DOM.querySelector", { nodeId: root.nodeId, selector: "#modified-sql" });
+        await tab("DOM.setFileInputFiles", { nodeId, files: [path] });
+        await js("document.querySelector('#validate').click()");
+    }
+
+    async function getDownload(selector, filename, expected) {
+        await js(`document.querySelector(${JSON.stringify(selector)}).click()`);
+        await until(async () => {
+            try {
+                assert.deepEqual(await readFile(join(downloadPath, filename)), expected);
+                return true;
+            } catch (error) {
+                if (error.code === "ENOENT") {
+                    return false;
+                }
+                throw error;
+            }
+        }, `download ${filename}`);
+    }
+
+    await until(() => js("!!document.querySelector('#validate')"), "impact workflow loaded");
+    assert.equal(await js("document.querySelector('nav a[aria-current]').textContent"), "Validate SP Change");
+    assert.equal(await js(`document.querySelector('nav a[href="/"]').textContent`), "Compare Releases");
+    await tab("Emulation.setDeviceMetricsOverride", { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
+    assert.equal(await js("document.documentElement.scrollWidth === innerWidth"), true);
+    await tab("Emulation.clearDeviceMetricsOverride");
+    for (const id of [...new Set(samples.map(sample => sample[0]))]) {
+        assert.equal(await select(id), id);
+        const expected = await readFile(join(prepared, "rc1/reference/orderflow-consolidated/old/sql/procedures", id + ".sql"));
+        assert.equal(await js("document.querySelector('[data-original]:not([hidden]) pre').textContent"), expected.toString());
+        await getDownload("[data-original]:not([hidden]) a", id + ".sql", expected);
+    }
+    console.log("PASS Chromium separate workflows, mobile layout, original definitions and exact SQL downloads");
+
+    for (const [id, name, rule, certainty, member] of samples) {
+        assert.equal(await select(id), id);
+        const expected = await readFile(new URL(`./Impact/Samples/${name}.sql`, import.meta.url));
+        const filename = `${id}-${name}.sql`;
+        await getDownload(`#samples-heading + ul a[href*="${name}"]`, filename, expected);
+        await upload(join(downloadPath, filename));
+        await until(() => js("document.querySelector('#impact-status').dataset.state === 'completed'"), `${rule} completed`);
+        assert.ok(await js(`[...document.querySelectorAll("#findings tr")].some(row =>
+            row.textContent.includes(${JSON.stringify(member)}) &&
+            row.cells[0].textContent.startsWith(${JSON.stringify(rule)}) &&
+            row.cells[2].textContent === ${JSON.stringify(certainty)})`));
+        assert.match(await js("document.querySelector('#affected-sites').textContent"), /InvoiceStore/);
+        await js("document.querySelector('#findings details summary').click()");
+        assert.match(await js("document.querySelector('#findings details[open]').textContent"), /C# application.*Uploaded SQL/s);
+        assert.ok(await js("!!document.querySelector('#findings details[open] code')"));
+        console.log(`PASS Chromium downloaded and validated ${rule}, then displayed C# and SQL evidence`);
+    }
+
+    const original = await readFile(join(downloadPath, "billing.ReadInvoice.sql"), "utf8");
+    const wildcard = join(scratch, "wildcard.sql");
+    await writeFile(wildcard, original.replace("@InvoiceId AS InvoiceId, 100 AS CustomerId", "* FROM dbo.Invoices"));
+    assert.equal(await select("billing.ReadInvoice"), "billing.ReadInvoice");
+    await upload(wildcard);
+    await until(() => js("document.querySelector('#impact-status').dataset.state === 'incomplete'"), "unresolved projection");
+    assert.match(await js("document.querySelector('#gaps').textContent"), /wildcard/);
+    await tab("Emulation.setDeviceMetricsOverride", { width: 390, height: 820, deviceScaleFactor: 1, mobile: true });
+    assert.equal(await js("document.documentElement.scrollWidth === innerWidth"), true);
+    await tab("Emulation.clearDeviceMetricsOverride");
+    const malformed = join(scratch, "malformed.sql");
+    await writeFile(malformed, "CREATE PROCEDURE");
+    await upload(malformed);
+    await until(() => js("document.querySelector('#impact-status').dataset.state === 'invalid'"), "invalid definition");
+    assert.match(await js("document.querySelector('#impact-status').textContent"), /correct the SQL/i);
+    await upload(join(downloadPath, "billing.ReadInvoice.sql"));
+    await until(() => js("document.querySelector('#impact-status').dataset.state === 'completed'"), "corrected definition");
+    assert.equal(await js("document.querySelector('#coverage-gaps').hidden"), true);
+    assert.equal(await js("[...document.querySelectorAll('#findings td[data-certainty]')].some(cell => cell.textContent === 'Confirmed')"), false);
+    console.log("PASS Chromium displays unresolved evidence, accepts a corrected SQL file and replaces stale findings");
+
+    if (!servicePid) {
+        return;
+    }
+    assert.match(servicePid, /^[1-9][0-9]*$/);
+    async function children() {
+        const directory = `/proc/${servicePid}/task`;
+        const tasks = await readdir(directory);
+        const children = await Promise.all(tasks.map(async task => {
+            try {
+                return await readFile(join(directory, task, "children"), "utf8");
+            } catch (error) {
+                if (error.code === "ENOENT") {
+                    return "";
+                }
+                throw error;
+            }
+        }));
+        return [...new Set(children.join(" ").trim().split(/\s+/).filter(Boolean))];
+    }
+
+    async function workerPresent(pid) {
+        try {
+            const command = await readFile(`/proc/${pid}/cmdline`, "utf8");
+            return command.split("\0").includes("--impact-worker");
+        } catch (error) {
+            if (error.code === "ENOENT" || error.code === "ESRCH") {
+                return false;
+            }
+            throw error;
+        }
+    }
+
+    async function pauseWorker() {
+        const deadline = Date.now() + 5000;
+        while (Date.now() < deadline) {
+            for (const pid of await children()) {
+                if (await workerPresent(pid)) {
+                    try {
+                        process.kill(Number(pid), "SIGSTOP");
+                        return pid;
+                    } catch (error) {
+                        if (error.code !== "ESRCH") {
+                            throw error;
+                        }
+                    }
+                }
+            }
+            await sleep(4);
+        }
+        throw new Error("The offline worker was not observed.");
+    }
+
+    for (const action of ["cancelled", "failed"]) {
+        const starting = pauseWorker();
+        await upload(wildcard);
+        const pid = await starting;
+        try {
+            if (action === "cancelled") {
+                const overlap = await js(`(() => {
+                    const data = new FormData(document.querySelector("#validate-form"));
+                    data.set("procedure", "billing.ReadInvoice");
+                    data.set("modifiedSql", new File(["CREATE PROCEDURE billing.ReadInvoice AS SELECT 1"], "overlap.sql"));
+                    return fetch("/Impact?handler=Validate", {method: "POST", body: data}).then(response => response.status);
+                })()`, true);
+                assert.equal(overlap, 409);
+                await js("document.querySelector('#cancel-impact').click()");
+            }
+            await until(() => js(`document.querySelector('#impact-status').dataset.state === "${action}"`),
+                `validation ${action}`, 20000);
+            await until(async () => !(await workerPresent(pid)), "offline worker reaped", 5000);
+            if (action === "failed") {
+                assert.match(await js("document.querySelector('#impact-status').textContent"), /time limit/);
+            }
+            assert.equal(await js("document.querySelector('#impact-results').hidden && !document.querySelector('#validate').disabled"), true);
+        } finally {
+            if (await workerPresent(pid)) {
+                process.kill(Number(pid), "SIGCONT");
+            }
+        }
+    }
+    console.log("PASS simultaneous validation rejection, browser cancellation and timeout each reap the offline worker");
 }

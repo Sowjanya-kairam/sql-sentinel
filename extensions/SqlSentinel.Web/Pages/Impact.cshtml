@@ -1,0 +1,129 @@
+@page "/Impact"
+@model SqlSentinel.Web.Pages.ImpactModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var originals = Model.Originals.ToArray();
+}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Validate SP Change | SQL Sentinel</title>
+    <link rel="stylesheet" href="/preview.css">
+    <script src="/impact.js" defer></script>
+</head>
+<body>
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <span class="brand">SQL Sentinel</span>
+            <span class="release">Web Preview 0.1.0-preview.2</span>
+        </div>
+    </header>
+    <nav class="workflow-nav" aria-label="Workflows">
+        <div class="wrap">
+            <a href="/Impact" aria-current="page">Validate SP Change</a>
+            <a href="/">Compare Releases</a>
+        </div>
+    </nav>
+    <main class="wrap">
+        <h1>Validate SP Change</h1>
+        <p class="intro">Compare one modified stored procedure against the verified C# execution sites in the OrderFlow Consolidated baseline.</p>
+        <section class="panel impact-setup" aria-labelledby="input-heading">
+            <h2 id="input-heading">Procedure and modified SQL</h2>
+            <form method="post" asp-page-handler="Validate" enctype="multipart/form-data" id="validate-form">
+                <div class="impact-inputs">
+                    <div>
+                        <label for="procedure">Stored procedure</label>
+                        <select id="procedure" name="procedure">
+                            @foreach (var item in originals)
+                            {
+                                <option value="@item.Procedure.Id">@item.Procedure.Id</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="modified-sql">Modified SQL file</label>
+                        <input id="modified-sql" name="modifiedSql" type="file" accept=".sql,text/plain" required
+                               aria-describedby="file-limit">
+                        <p id="file-limit" class="muted">One complete UTF-8 procedure definition, up to 64 KiB.</p>
+                    </div>
+                </div>
+                <div class="impact-controls">
+                    <button id="validate" type="submit">Validate Change</button>
+                    <button id="cancel-impact" type="button" class="secondary" hidden>Cancel validation</button>
+                    <progress id="impact-progress" aria-label="Validation in progress" hidden></progress>
+                </div>
+            </form>
+            <p id="impact-status" role="status">Choose a procedure and upload its modified definition.</p>
+        </section>
+
+        <section class="panel impact-original" id="original-sql" aria-labelledby="original-heading">
+            <h2 id="original-heading">Original SQL definition</h2>
+            @foreach (var item in originals)
+            {
+                <div data-original="@item.Procedure.Id" hidden="@(item != originals[0])">
+                    <div class="report-header impact-original-header">
+                        <p>@item.Procedure.Explanation</p>
+                        <a asp-page-handler="Original" asp-route-procedure="@item.Procedure.Id">Download original SQL</a>
+                    </div>
+                    <pre class="source"><code>@item.Definition</code></pre>
+                    <p class="identity muted">SHA-256 <code>@item.Sha256</code></p>
+                </div>
+            }
+            <details class="identity">
+                <summary>Qualified application and baseline identities</summary>
+                <dl>
+                    <dt>Commit</dt><dd><code>@Model.BaselineCommit</code></dd>
+                    <dt>Tree</dt><dd><code>@Model.BaselineTree</code></dd>
+                </dl>
+            </details>
+        </section>
+
+        <section class="panel impact-results" id="impact-results" aria-labelledby="results-heading" hidden>
+            <h2 id="results-heading">Compatibility findings</h2>
+            <p id="coverage"></p>
+            <h3>Affected C# execution sites</h3>
+            <ul id="affected-sites"></ul>
+            <div class="table-scroll">
+                <table id="findings-table">
+                    <caption>Checks against the uploaded definition</caption>
+                    <thead><tr><th scope="col">Rule and member</th><th scope="col">C# location</th><th scope="col">Certainty</th><th scope="col">Attribution</th><th scope="col">Explanation and evidence</th></tr></thead>
+                    <tbody id="findings"></tbody>
+                </table>
+            </div>
+            <p id="no-findings" hidden>No checks are available for this upload.</p>
+            <section id="coverage-gaps" hidden>
+                <h3>Unresolved checks and coverage gaps</h3>
+                <ul id="gaps"></ul>
+            </section>
+            <details id="baseline-checks" hidden>
+                <summary>Checks against the original definition</summary>
+                <ul id="baseline-results"></ul>
+            </details>
+            <details class="identity">
+                <summary>Validation fingerprints</summary>
+                <dl>
+                    <dt>Original SQL SHA-256</dt><dd><code id="original-digest"></code></dd>
+                    <dt>Uploaded SQL SHA-256</dt><dd><code id="upload-digest"></code></dd>
+                    <dt>C# fact bundle SHA-256</dt><dd><code id="facts-digest"></code></dd>
+                </dl>
+            </details>
+        </section>
+
+        <section class="panel impact-samples" aria-labelledby="samples-heading">
+            <h2 id="samples-heading">Sample modified SQL files</h2>
+            <ul>
+                @foreach (var item in Model.Samples)
+                {
+                    <li>
+                        <a asp-page-handler="Sample" asp-route-id="@item.Id">@item.Label</a>
+                        <span>@item.Procedure · @item.Explanation</span>
+                    </li>
+                }
+            </ul>
+        </section>
+        <noscript><p>Enable JavaScript to validate SQL and view the findings.</p></noscript>
+    </main>
+</body>
+</html>
